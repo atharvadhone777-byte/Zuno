@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #f4f2ff;
+  --color-brand-100: #e9e5ff;
+  --color-brand-200: #d3cbff;
+  --color-brand-300: #b4a6ff;
+  --color-brand-400: #8f7bff;
+  --color-brand-500: #6d5efc;
+  --color-brand-600: #5b45e0;
+  --color-brand-700: #4a37bf;
+  --color-brand-900: #2a2070;
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body { @apply bg-[#f6f5fb] text-slate-800 antialiased; font-family: var(--font-sans); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply rounded-3xl bg-white shadow-[0_1px_2px_rgba(42,32,112,.05),0_8px_24px_-12px_rgba(42,32,112,.12)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition active:scale-[.97] disabled:opacity-50; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition active:scale-[.97] disabled:opacity-50 bg-gradient-to-r from-brand-500 to-purple-500 text-white shadow-md shadow-brand-500/25 hover:brightness-110; }
+  .btn-soft { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition active:scale-[.97] disabled:opacity-50 bg-brand-50 text-brand-700 hover:bg-brand-100; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition active:scale-[.97] disabled:opacity-50 text-slate-600 hover:bg-slate-100; }
+  .input { @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100; }
+}
+
+@keyframes pop { from { transform: scale(.7); } 50% { transform: scale(1.25); } to { transform: scale(1); } }
+.pop { animation: pop .3s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .35s ease both; }
+@media (prefers-reduced-motion: reduce) { .pop, .rise { animation: none; } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
