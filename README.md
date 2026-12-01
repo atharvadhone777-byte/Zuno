@@ -22,23 +22,7 @@ A full-stack social network built with the MERN stack: share posts with photos, 
 - **Notifications** – likes, comments, follows, connection requests/acceptances and messages, with an unread badge.
 - **Responsive** – sidebar + feed + suggestions on desktop, bottom navigation on mobile, 404 page.
 
-## Add your own photos (and your friends')
-
-Some images on the login page are intentionally left blank. Drop your files into `client/public/images/` using the names listed in `client/public/images/README.txt` (e.g. `friends/friend1.jpg`, `hero/hero1.jpg`). They appear automatically. Everything uploaded *inside* the app (posts, stories, avatars, covers, chat photos) goes to ImageKit.
-
-## Quick start
-
-See **[SETUP.md](./SETUP.md)** for the complete beginner-friendly guide (accounts, keys, running locally, deployment).
-
-```bash
-npm run install:all          # installs server + client
-# create server/.env and client/.env from the .env.example files
-npm run dev:server           # terminal 1 -> http://localhost:5000
-npm run dev:client           # terminal 2 -> http://localhost:5173
-```
-
 ## Project structure
-
 ```
 zuno/
 ├── client/                 React app (Vite)
