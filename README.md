@@ -39,7 +39,6 @@ zuno/
 │       ├── routes/         REST endpoints (/api/...)
 │       ├── middleware/     Clerk auth, error handling
 │       └── utils/          helpers, notifications, relationship lookups
-├── SETUP.md
 └── README.md
 ```
 
